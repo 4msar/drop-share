@@ -1,0 +1,6 @@
+# Artifacts are private-by-URL: keep every crawler (search and AI) out of them.
+User-agent: *
+Disallow: /a/
+Disallow: /s/
+Disallow: /api/
+Allow: /$

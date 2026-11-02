@@ -249,6 +249,10 @@ owner token (even one in its query) and hides every modify control; the APIs
 take the share token as `?share=`. `/s/` responses add `Referrer-Policy:
 no-referrer` (so the token can't leak through links in a shared page) and
 `X-Robots-Tag: noindex`, and private ones are served `Cache-Control: private`.
+Every `/a/`, `/s/` and `/api/` response also gets `X-Robots-Tag: noindex,
+nofollow, noarchive, nosnippet, noimageindex, noai, noimageai` and
+`Referrer-Policy: no-referrer` (a Worker middleware in `worker/index.ts`), and
+`public/robots.txt` disallows those paths for all crawlers.
 The viewer's **Share** button always copies the `/s/` form of the current
 page. The owner's own viewer, on `/a/<ulid>/?token=…`, derives the share
 token and loads raw files through `/s/` too, since a raw file request can't

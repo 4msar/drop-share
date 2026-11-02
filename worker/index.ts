@@ -160,9 +160,34 @@ function registerFallbackRoutes(app: Hono<{ Bindings: Env }>) {
     app.all("*", (c) => c.env.ASSETS.fetch(c.req.raw));
 }
 
+// Every artifact is reachable by anyone holding its URL, so none of it may end
+// up in a search index, cache, or AI training crawl - on top of robots.txt,
+// which only well-behaved crawlers read and which can't stop a linked URL
+// from being indexed.
+const NO_INDEX = "noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai";
+const PRIVATE_PREFIXES = ["/a/", "/s/", "/api/"];
+
+function registerNoIndexHeaders(app: Hono<{ Bindings: Env }>) {
+    app.use("*", async (c, next) => {
+        await next();
+        const { pathname } = new URL(c.req.url);
+        if (!PRIVATE_PREFIXES.some((prefix) => pathname.startsWith(prefix))) {
+            return;
+        }
+        // Responses from R2/ASSETS can carry immutable headers, so copy first.
+        // Hono's setter merges the old headers back in, so set ours after it.
+        c.res = new Response(c.res.body, c.res);
+        c.res.headers.set("X-Robots-Tag", NO_INDEX);
+        // Owner (`?token=`) and share (`/s/<id>.<token>/`) URLs are
+        // credentials; never hand them to another site in a Referer.
+        c.res.headers.set("Referrer-Policy", "no-referrer");
+    });
+}
+
 function createApp() {
     const app = new Hono<{ Bindings: Env }>();
 
+    registerNoIndexHeaders(app);
     registerApiRoutes(app);
     registerArtifactBrowseRoutes(app);
     registerFallbackRoutes(app);

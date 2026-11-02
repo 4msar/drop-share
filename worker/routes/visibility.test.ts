@@ -122,7 +122,7 @@ describe("the share route serves private artifacts read-only", () => {
     const { id, share } = await privateArtifact();
     const response = await get(`/s/${id}.${share}/site/index.html`);
     expect(response.headers.get("Referrer-Policy")).toBe("no-referrer");
-    expect(response.headers.get("X-Robots-Tag")).toBe("noindex");
+    expect(response.headers.get("X-Robots-Tag")).toContain("noindex");
     expect(response.headers.get("Cache-Control")).toBe("private, max-age=0, must-revalidate");
     expect(response.headers.get("ETag")).not.toBeNull();
   });
