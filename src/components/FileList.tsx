@@ -45,7 +45,7 @@ function fileIcon(name: string) {
 }
 
 const ROW =
-    "flex h-9 items-center gap-2 rounded-md px-2.5 py-1 hover:bg-brand-soft " +
+    "flex h-9 items-center gap-2 px-2 hover:bg-brand-soft " +
     "focus-within:bg-brand-soft transition-colors";
 const NAME =
     "flex-1 truncate break-all text-xs no-underline hover:underline transition-colors";
@@ -193,9 +193,9 @@ export function FileList({
             onDrop={(event) => void onDrop(event)}
         >
             {open && (
-                <div className="flex items-center justify-between border-b border-edge px-2 py-2">
+                <div className="flex h-12 shrink-0 items-center justify-between border-b border-edge px-3">
                     <button
-                        className="text-[10px] font-medium uppercase tracking-[0.18em] text-body/60 flex items-center gap-1 transition-colors hover:text-brand focus-visible:text-brand focus-visible:outline-none"
+                        className="flex h-8 cursor-pointer items-center gap-1 font-mono text-[11px] uppercase tracking-[0.12em] text-body transition-colors hover:text-brand focus-visible:text-brand focus-visible:outline-none"
                         onClick={() =>
                             onSortModeChange(
                                 sortMode === "newest" ? "name" : "newest",
@@ -209,13 +209,13 @@ export function FileList({
                         />
                     </button>
 
-                    <span className="text-[10px] font-medium lowercase tracking-normal text-body/60">
+                    <span className="font-mono text-[11px] text-body tabular-nums">
                         {files.length + directories.length} items
                     </span>
                 </div>
             )}
             <ul
-                className={`flex flex-col gap-1 p-2 transition-opacity duration-200 ease-out ${open ? "opacity-100" : "pointer-events-none opacity-0"}`}
+                className={`flex flex-col gap-0.5 p-2 transition-opacity duration-200 ease-out ${open ? "opacity-100" : "pointer-events-none opacity-0"}`}
             >
                 {parent !== null && (
                     <li className={ROW}>
@@ -285,7 +285,7 @@ export function FileList({
                             >
                                 {file.name}
                             </a>
-                            <span className="shrink-0 text-xs text-body/70">
+                            <span className="shrink-0 font-mono text-[11px] text-body tabular-nums">
                                 {formatBytes(file.size)}
                             </span>
                             <FileActionsMenu
@@ -326,7 +326,7 @@ export function FileList({
                         type="button"
                         disabled={uploading}
                         onClick={() => addInputRef.current?.click()}
-                        className="group/add relative flex h-11 w-full cursor-pointer items-center justify-center gap-2 overflow-hidden border border-dashed border-edge-strong text-xs font-medium text-heading transition-[color,border-color,background-color] duration-200 hover:border-solid hover:border-brand-edge hover:bg-brand-soft hover:text-brand focus-visible:border-solid focus-visible:border-brand focus-visible:outline-none active:translate-y-px disabled:cursor-wait disabled:opacity-60"
+                        className="group/add relative flex h-10 w-full cursor-pointer items-center justify-center gap-2 overflow-hidden border border-dashed border-edge-strong text-xs font-medium text-heading transition-[color,border-color,background-color] duration-200 hover:border-solid hover:border-brand-edge hover:bg-brand-soft hover:text-brand focus-visible:border-solid focus-visible:border-brand focus-visible:outline-none active:translate-y-px disabled:cursor-wait disabled:opacity-60"
                     >
                         {ADD_CORNERS.map((corner) => (
                             <span
@@ -362,10 +362,9 @@ export function FileList({
             {!open && (
                 <div
                     aria-hidden="true"
-                    className="hidden pointer-events-none absolute inset-0 md:grid place-items-center text-[10px] font-medium uppercase tracking-[0.18em] text-body/60"
+                    className="hidden pointer-events-none absolute inset-0 md:grid place-items-center font-mono text-[11px] uppercase text-body"
                 >
-                    {/* letter-spacing: 24px;line-height: 22px;rotate: -90deg;left: -56px;position: relative;top: -16px; */}
-                    <span className="md:-rotate-90 leading-6 -left-14 relative bottom-2 tracking-[24px]">
+                    <span className="tracking-[0.3em] [writing-mode:vertical-rl]">
                         Files
                     </span>
                 </div>

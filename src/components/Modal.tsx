@@ -7,7 +7,7 @@ interface ModalProps {
 }
 
 const PANEL_CLASS =
-    "w-full max-w-sm border border-edge-strong bg-surface p-6 shadow-[0_24px_48px_-12px_rgb(0_0_0/0.25)]";
+    "w-full max-w-sm border border-edge-strong bg-surface p-6 shadow-float";
 
 /** Shared centered backdrop + panel wrapper for the header's dialogs. */
 export function Modal({ children, onSubmit }: ModalProps) {

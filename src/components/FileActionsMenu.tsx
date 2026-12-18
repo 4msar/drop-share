@@ -128,10 +128,10 @@ export function FileActionsMenu({
                     event.stopPropagation();
                     setOpen((value) => !value);
                 }}
-                className="grid size-6 shrink-0 place-items-center rounded-sm text-sm text-body/50 no-underline transition-colors hover:bg-brand-soft hover:text-brand focus-visible:bg-brand-soft focus-visible:text-brand focus-visible:outline-none"
+                className="grid size-6 shrink-0 place-items-center rounded-sm text-sm text-body no-underline transition-colors hover:bg-brand-soft hover:text-brand focus-visible:bg-brand-soft focus-visible:text-brand focus-visible:outline-none"
                 title="Actions"
             >
-                <ActionIcon className="size-3.5" />
+                <ActionIcon />
             </button>
             {open && (
                 <>
@@ -146,7 +146,7 @@ export function FileActionsMenu({
                     <div
                         role="menu"
                         style={{ top: coords.top, left: coords.left }}
-                        className="fixed z-50 w-44 rounded-lg border border-edge bg-panel p-1.5 shadow-2xl"
+                        className="fixed z-50 w-48 border border-edge-strong bg-surface p-1 shadow-float"
                     >
                         <a
                             role="menuitem"
@@ -156,7 +156,7 @@ export function FileActionsMenu({
                             onClick={() => setOpen(false)}
                             className={`${ITEM} no-underline`}
                         >
-                            <EyeIcon className="size-3.5 shrink-0" />
+                            <EyeIcon className="size-4 shrink-0" />
                             Open in new tab
                         </a>
                         <button
@@ -165,7 +165,7 @@ export function FileActionsMenu({
                             onClick={() => void onCopyLink()}
                             className={ITEM}
                         >
-                            <ShareIcon className="size-3.5 shrink-0" />
+                            <ShareIcon className="size-4 shrink-0" />
                             {copyLabel}
                         </button>
                         {downloadName && (
@@ -176,7 +176,7 @@ export function FileActionsMenu({
                                 onClick={() => setOpen(false)}
                                 className={`${ITEM} no-underline`}
                             >
-                                <DownloadIcon className="size-3.5 shrink-0" />
+                                <DownloadIcon className="size-4 shrink-0" />
                                 Download
                             </a>
                         )}
@@ -191,7 +191,7 @@ export function FileActionsMenu({
                                 }}
                                 className={ITEM}
                             >
-                                <EditIcon className="size-3.5 shrink-0" />
+                                <EditIcon className="size-4 shrink-0" />
                                 {renaming ? "Renaming…" : "Rename"}
                             </button>
                         )}
@@ -206,7 +206,7 @@ export function FileActionsMenu({
                                 }}
                                 className="mt-0.5 flex h-8 w-full items-center gap-2 rounded-md border-t border-edge px-2.5 pt-1.5 text-left text-xs text-red-500 hover:bg-red-500/10 disabled:opacity-60"
                             >
-                                <TrashIcon className="size-3.5 shrink-0" />
+                                <TrashIcon className="size-4 shrink-0" />
                                 {deleting ? "Deleting…" : "Delete"}
                             </button>
                         )}

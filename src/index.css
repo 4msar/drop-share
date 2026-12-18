@@ -88,6 +88,8 @@
   --font-mono: "Geist Mono Variable", ui-monospace, monospace;
 
   /* Square, drafted corners everywhere; rounded-full is left for true circles. */
+  --shadow-float: 0 16px 32px -12px rgb(0 0 0 / 0.22), 0 2px 6px -2px rgb(0 0 0 / 0.08);
+
   --radius-xs: 1px;
   --radius-sm: 2px;
   --radius: 2px;

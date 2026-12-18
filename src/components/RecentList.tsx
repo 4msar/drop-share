@@ -80,7 +80,7 @@ export function RecentList({
                                 onClick={() => onRemove(item.id)}
                                 className="absolute top-1/2 right-2 grid size-6 -translate-y-1/2 place-items-center rounded-md text-body hover:bg-brand-soft hover:text-brand"
                             >
-                                <CloseIcon className="size-3.5" />
+                                <CloseIcon />
                             </button>
                         )}
                     </li>

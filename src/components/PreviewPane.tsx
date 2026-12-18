@@ -93,7 +93,7 @@ export function PreviewPane({
                     aria-expanded={sidebarOpen}
                     onClick={onToggle}
                     className={cn(
-                        "absolute left-1/2 top-0 z-10 grid h-5 w-9 -translate-x-1/2 place-items-center rounded-b-md border border-t-0 border-edge bg-panel text-sm text-body shadow-sm transition-colors hover:text-brand md:-left-4 md:top-1/2 md:h-8 md:w-4 md:translate-x-0 md:size-8 md:-translate-y-1/2 md:rounded-full md:border",
+                        "absolute left-1/2 top-0 z-10 grid h-5 w-10 -translate-x-1/2 place-items-center border border-t-0 border-edge-strong bg-surface text-body transition-colors hover:border-brand-edge hover:text-brand md:top-1/2 md:-left-2.5 md:h-10 md:w-5 md:translate-x-0 md:-translate-y-1/2 md:border-t",
                         sidebarOpen
                             ? "cursor-n-resize md:cursor-w-resize"
                             : "cursor-s-resize md:cursor-e-resize",
@@ -128,10 +128,10 @@ export function PreviewPane({
             )}
 
             {src !== null && (
-                <div className="absolute top-3 right-3 flex items-center gap-2">
+                <div className="absolute top-2 right-2 flex items-center gap-2">
                     {selected?.markdown && (
                         <Button
-                            className="bg-surface p-2"
+                            size="icon"
                             title={showSource ? "Show rendered" : "Show source"}
                             aria-label={
                                 showSource ? "Show rendered" : "Show source"
@@ -148,7 +148,12 @@ export function PreviewPane({
                     )}
                     {supportFullscreen && (
                         <Button
-                            className="bg-surface p-2"
+                            size="icon"
+                            aria-label={
+                                isFullscreen
+                                    ? "Exit fullscreen"
+                                    : "Enter fullscreen"
+                            }
                             title={
                                 isFullscreen
                                     ? "Exit fullscreen"

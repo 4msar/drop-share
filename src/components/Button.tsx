@@ -2,7 +2,7 @@ import type { ButtonHTMLAttributes } from "react";
 import { cn } from "../lib/utils";
 
 export type ButtonVariant = "primary" | "secondary" | "link" | "danger";
-export type ButtonSize = "xs" | "sm" | "lg";
+export type ButtonSize = "xs" | "sm" | "lg" | "icon";
 
 const BASE =
     "inline-flex items-center justify-center font-sans whitespace-nowrap cursor-pointer " +
@@ -23,6 +23,7 @@ const SIZES: Record<ButtonSize, string> = {
     xs: "px-2 py-1 text-[11px]",
     sm: "px-4 py-2 text-[13px]",
     lg: "h-12 px-6 text-[15px]",
+    icon: "size-8 p-0 text-body hover:text-heading",
 };
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {

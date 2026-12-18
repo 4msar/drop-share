@@ -106,8 +106,8 @@ export function Header() {
     const meta = isRoot ? "" : `/${subPath}`;
 
     return (
-        <header className="relative z-20 flex h-11 shrink-0 items-center justify-between border-b border-edge bg-surface px-2">
-            <div className="flex min-w-0 items-center gap-1">
+        <header className="relative z-20 flex h-12 shrink-0 items-center justify-between border-b border-edge bg-surface px-2">
+            <div className="flex min-w-0 items-center gap-2">
                 <Link
                     to="/"
                     title={`v${__APP_VERSION__}`}
@@ -138,7 +138,7 @@ export function Header() {
                 </span>
             </div>
 
-            <div className="flex shrink-0 items-center gap-1.5">
+            <div className="flex shrink-0 items-center gap-2">
                 <input
                     ref={uploadInputRef}
                     type="file"
@@ -156,9 +156,9 @@ export function Header() {
                     aria-label="Toggle theme"
                     title="Toggle theme"
                     onClick={toggleTheme}
-                    className="size-8 text-base text-heading p-0"
+                    size="icon"
                 >
-                    <ThemeIcon className="size-3" />
+                    <ThemeIcon />
                 </Button>
                 <ActionsMenu
                     renaming={renaming}

@@ -121,9 +121,9 @@ export function ActionsMenu({
                 aria-label="More actions"
                 aria-expanded={open}
                 onClick={() => setOpen((value) => !value)}
-                className="size-7 text-base p-0"
+                size="icon"
             >
-                <ActionIcon className="size-3" />
+                <ActionIcon />
             </Button>
             {open && (
                 <>
@@ -131,7 +131,7 @@ export function ActionsMenu({
                         className="fixed inset-0 z-0"
                         onClick={() => setOpen(false)}
                     />
-                    <div className="absolute right-0 top-full z-10 mt-1.5 w-44 rounded-lg border border-edge bg-panel p-1.5 shadow-2xl">
+                    <div className="absolute right-0 top-full z-10 mt-2 w-48 border border-edge-strong bg-surface p-1 shadow-float">
                         <button
                             type="button"
                             onClick={() => {
@@ -140,7 +140,7 @@ export function ActionsMenu({
                             }}
                             className={ITEM}
                         >
-                            <ShareIcon className="size-3.5 shrink-0" />
+                            <ShareIcon className="size-4 shrink-0" />
                             {shareLabel}
                         </button>
                         <a
@@ -155,7 +155,7 @@ export function ActionsMenu({
                             onClick={() => scheduleClose()}
                             className={`${ITEM} no-underline`}
                         >
-                            <DownloadIcon className="size-3.5 shrink-0" />
+                            <DownloadIcon className="size-4 shrink-0" />
                             Download as ZIP
                         </a>
                         {isRoot && canModify && (
@@ -168,7 +168,7 @@ export function ActionsMenu({
                                 }}
                                 className={ITEM}
                             >
-                                <EditIcon className="size-3.5 shrink-0" />
+                                <EditIcon className="size-4 shrink-0" />
                                 {renaming ? "Renaming…" : "Rename"}
                             </button>
                         )}
@@ -181,7 +181,7 @@ export function ActionsMenu({
                                 }}
                                 className={ITEM}
                             >
-                                <UploadIcon className="size-3.5 shrink-0" />
+                                <UploadIcon className="size-4 shrink-0" />
                                 {uploading ? "Uploading…" : "Upload more"}
                             </button>
                         )}
@@ -195,7 +195,7 @@ export function ActionsMenu({
                                 }}
                                 className={ITEM}
                             >
-                                <EyeIcon className="size-3.5 shrink-0" />
+                                <EyeIcon className="size-4 shrink-0" />
                                 {isPrivate ? "Make public" : "Make private"}
                             </button>
                         )}
@@ -208,7 +208,7 @@ export function ActionsMenu({
                                 }}
                                 className={ITEM}
                             >
-                                <LockIcon className="size-3.5 shrink-0" />
+                                <LockIcon className="size-4 shrink-0" />
                                 Lock
                             </button>
                         )}
@@ -221,7 +221,7 @@ export function ActionsMenu({
                                 }}
                                 className={ITEM}
                             >
-                                <LockIcon className="size-3.5 shrink-0" />
+                                <LockIcon className="size-4 shrink-0" />
                                 Unlock
                             </button>
                         )}
@@ -235,7 +235,7 @@ export function ActionsMenu({
                                 }}
                                 className="flex h-8 w-full items-center gap-2 rounded-md px-2.5 text-left text-xs text-red-500 hover:bg-red-500/10"
                             >
-                                <TrashIcon className="size-3.5 shrink-0" />
+                                <TrashIcon className="size-4 shrink-0" />
                                 Delete
                             </button>
                         )}
