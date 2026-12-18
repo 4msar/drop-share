@@ -1,5 +1,3 @@
-import { useEffect, useState } from "react";
-
 interface ProgressBarProps {
     /** Completion as a 0..1 fraction. */
     value: number;
@@ -9,17 +7,20 @@ export function ProgressBar({ value }: ProgressBarProps) {
     const percent = Math.round(value * 100);
     return (
         <div role="status" aria-label={`Uploading, ${percent}% complete`}>
-            <div className="mb-2 h-2 overflow-hidden rounded-full bg-edge">
+            <div className="mb-3 h-1.5 overflow-hidden bg-edge">
                 <div
-                    className="h-full bg-brand transition-[width] duration-150 ease-out"
-                    style={{ width: `${percent}%` }}
+                    className="h-full origin-left bg-brand transition-transform duration-150 ease-out will-change-transform"
+                    style={{ transform: `scaleX(${value})` }}
                 />
             </div>
-            <p>Uploading… {percent}%</p>
+            <p className="font-mono text-[13px] text-heading tabular-nums">
+                Uploading… {percent}%
+            </p>
         </div>
     );
 }
 
+/** A bar that fills or drains over `timeout` ms, run entirely by the compositor. */
 export function ProgressBarWithTimeout({
     timeout,
     direction,
@@ -27,29 +28,20 @@ export function ProgressBarWithTimeout({
     timeout: number;
     direction: "forward" | "backward";
 }) {
-    const [elapsed, setElapsed] = useState(0);
-
-    useEffect(() => {
-        const startTime = Date.now();
-
-        if (timeout <= 0) {
-            return;
-        }
-
-        const interval = setInterval(() => {
-            setElapsed(Date.now() - startTime);
-        }, 100);
-        return () => clearInterval(interval);
-    }, [timeout]);
-
-    const progress = timeout <= 0 ? 1 : Math.min(elapsed / timeout, 1);
-    const value = direction === "forward" ? progress : 1 - progress;
-
+    const [from, to] = direction === "forward" ? [0, 1] : [1, 0];
     return (
-        <div className="h-2 overflow-hidden rounded-full bg-edge">
+        <div className="h-1.5 overflow-hidden bg-edge">
             <div
-                className="h-full bg-brand-edge transition-[width] duration-150 ease-out"
-                style={{ width: `${value * 100}%` }}
+                className="h-full origin-left bg-brand-edge will-change-transform"
+                style={
+                    timeout <= 0
+                        ? { transform: `scaleX(${to})` }
+                        : ({
+                              "--bar-from": from,
+                              "--bar-to": to,
+                              animation: `bar-run ${timeout}ms linear forwards`,
+                          } as React.CSSProperties)
+                }
             />
         </div>
     );

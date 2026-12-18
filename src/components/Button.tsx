@@ -12,17 +12,17 @@ const BASE =
 
 const VARIANTS: Record<ButtonVariant, string> = {
     primary:
-        "rounded-lg border border-transparent bg-brand text-white hover:bg-brand/90",
+        "rounded-sm border border-brand bg-brand font-medium text-on-brand hover:bg-brand/90 active:translate-y-px",
     secondary:
-        "rounded-lg border border-edge bg-surface text-heading hover:border-brand-edge",
-    danger: "rounded-lg border border-red-500 bg-transparent text-red-500 hover:bg-red-500/10",
+        "rounded-sm border border-edge-strong bg-surface font-medium text-heading hover:border-heading active:translate-y-px",
+    danger: "rounded-sm border border-red-500 bg-transparent text-red-500 hover:bg-red-500/10",
     link: "rounded-sm border-none bg-transparent text-body underline hover:text-heading",
 };
 
 const SIZES: Record<ButtonSize, string> = {
     xs: "px-2 py-1 text-[11px]",
     sm: "px-4 py-2 text-[13px]",
-    lg: "px-7 py-3.5 text-base",
+    lg: "h-12 px-6 text-[15px]",
 };
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {

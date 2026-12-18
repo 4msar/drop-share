@@ -128,7 +128,7 @@ export function FileActionsMenu({
                     event.stopPropagation();
                     setOpen((value) => !value);
                 }}
-                className="grid size-6 shrink-0 place-items-center rounded-sm text-sm text-body/50 no-underline transition-all hover:bg-brand-soft hover:text-brand focus-visible:bg-brand-soft focus-visible:text-brand focus-visible:outline-none"
+                className="grid size-6 shrink-0 place-items-center rounded-sm text-sm text-body/50 no-underline transition-colors hover:bg-brand-soft hover:text-brand focus-visible:bg-brand-soft focus-visible:text-brand focus-visible:outline-none"
                 title="Actions"
             >
                 <ActionIcon className="size-3.5" />

@@ -137,13 +137,13 @@ function ViewerPageContent() {
         return (
             <main
                 role="status"
-                className="grid min-h-dvh place-items-center p-6"
+                className="grid min-h-dvh place-items-center bg-grid p-8"
             >
-                <section className="w-full max-w-md rounded-3xl border border-edge p-8 text-center shadow-lg gap-y-5 flex flex-col">
-                    <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-green-500/10 text-green-500">
-                        <CheckIcon />
+                <section className="crop-marks flex w-full max-w-md flex-col gap-y-5 border border-edge-strong bg-surface p-8 text-center">
+                    <div className="mx-auto grid size-12 place-items-center border border-edge-strong bg-panel text-brand">
+                        <CheckIcon className="size-5" />
                     </div>
-                    <h1 className="mb-2 text-2xl font-medium text-heading">
+                    <h1 className="text-2xl font-medium tracking-tight text-heading">
                         Artifact deleted
                     </h1>
                     <p className="text-body">
@@ -191,8 +191,10 @@ function ViewerPageContent() {
 
     if (listing === null) {
         return (
-            <main className="grid min-h-dvh place-items-center p-6">
-                <p className="text-body">Loading…</p>
+            <main className="grid min-h-dvh place-items-center bg-grid p-6">
+                <p className="font-mono text-xs uppercase tracking-[0.14em] text-body">
+                    Loading…
+                </p>
             </main>
         );
     }

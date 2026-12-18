@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router";
 import type { ArtifactFile, FileSortMode } from "../lib/artifact";
 import {
@@ -10,7 +10,12 @@ import {
     withToken,
 } from "../lib/artifact";
 import { FileActionsMenu } from "./FileActionsMenu";
-import { filesFromDataTransfer, validateSelection } from "../lib/upload";
+import {
+    type Selection,
+    filesFromDataTransfer,
+    filesFromFileList,
+    validateSelection,
+} from "../lib/upload";
 import {
     ARCHIVE_EXTENSIONS,
     formatBytes,
@@ -41,9 +46,16 @@ function fileIcon(name: string) {
 
 const ROW =
     "flex h-9 items-center gap-2 rounded-md px-2.5 py-1 hover:bg-brand-soft " +
-    "focus-within:bg-brand-soft transition-all";
+    "focus-within:bg-brand-soft transition-colors";
 const NAME =
-    "flex-1 truncate break-all text-xs no-underline hover:underline transition-all";
+    "flex-1 truncate break-all text-xs no-underline hover:underline transition-colors";
+
+const ADD_CORNERS = [
+    "top-1 left-1 border-t border-l -translate-x-1 -translate-y-1",
+    "top-1 right-1 border-t border-r translate-x-1 -translate-y-1",
+    "bottom-1 left-1 border-b border-l -translate-x-1 translate-y-1",
+    "bottom-1 right-1 border-b border-r translate-x-1 translate-y-1",
+];
 
 interface FileListProps {
     files: ArtifactFile[];
@@ -79,6 +91,7 @@ export function FileList({
     const [uploading, setUploading] = useState(false);
     const [deletingName, setDeletingName] = useState<string | null>(null);
     const [renamingName, setRenamingName] = useState<string | null>(null);
+    const addInputRef = useRef<HTMLInputElement>(null);
 
     async function onRenameFile(file: ArtifactFile) {
         const input = window.prompt("Rename file to:", file.name);
@@ -140,7 +153,12 @@ export function FileList({
 
         // Capture the items synchronously; the drag event is neutralized once
         // we await.
-        const selection = await filesFromDataTransfer(event.dataTransfer.items);
+        await uploadSelection(
+            await filesFromDataTransfer(event.dataTransfer.items),
+        );
+    }
+
+    async function uploadSelection(selection: Selection) {
         if (selection.files.length === 0) return;
 
         const problem = validateSelection(selection);
@@ -166,7 +184,7 @@ export function FileList({
     return (
         <nav
             aria-label="Files in this artifact"
-            className={`relative overflow-hidden border-edge transition-[max-height,width] duration-200 ease-out ${open ? "overflow-x-visible overflow-y-auto max-md:max-h-[25vh] max-md:border-b md:border-r" : "max-md:max-h-0 max-md:border-b md:w-9 md:border-r"}`}
+            className={`relative flex flex-col overflow-hidden border-edge transition-[max-height,width] duration-200 ease-out ${open ? "overflow-x-visible overflow-y-auto max-md:max-h-[25vh] max-md:border-b md:border-r" : "max-md:max-h-0 max-md:border-b md:w-9 md:border-r"}`}
             onDragOver={(event) => {
                 event.preventDefault();
                 if (!uploading) setDragActive(true);
@@ -177,7 +195,7 @@ export function FileList({
             {open && (
                 <div className="flex items-center justify-between border-b border-edge px-2 py-2">
                     <button
-                        className="text-[10px] font-medium uppercase tracking-[0.18em] text-body/60 flex items-center gap-1 transition-all hover:text-brand focus-visible:text-brand focus-visible:outline-none"
+                        className="text-[10px] font-medium uppercase tracking-[0.18em] text-body/60 flex items-center gap-1 transition-colors hover:text-brand focus-visible:text-brand focus-visible:outline-none"
                         onClick={() =>
                             onSortModeChange(
                                 sortMode === "newest" ? "name" : "newest",
@@ -285,6 +303,46 @@ export function FileList({
                     );
                 })}
             </ul>
+            {open && canModify && (
+                <div className="sticky bottom-0 mt-auto border-t border-edge bg-surface p-2">
+                    <input
+                        ref={addInputRef}
+                        type="file"
+                        multiple
+                        hidden
+                        aria-label="Choose files to add to this folder"
+                        onChange={(event) => {
+                            const { files: picked } = event.target;
+                            if (picked?.length) {
+                                void uploadSelection({
+                                    files: filesFromFileList(picked),
+                                    isFolder: false,
+                                });
+                            }
+                            event.target.value = "";
+                        }}
+                    />
+                    <button
+                        type="button"
+                        disabled={uploading}
+                        onClick={() => addInputRef.current?.click()}
+                        className="group/add relative flex h-11 w-full cursor-pointer items-center justify-center gap-2 overflow-hidden border border-dashed border-edge-strong text-xs font-medium text-heading transition-[color,border-color,background-color] duration-200 hover:border-solid hover:border-brand-edge hover:bg-brand-soft hover:text-brand focus-visible:border-solid focus-visible:border-brand focus-visible:outline-none active:translate-y-px disabled:cursor-wait disabled:opacity-60"
+                    >
+                        {ADD_CORNERS.map((corner) => (
+                            <span
+                                key={corner}
+                                aria-hidden="true"
+                                className={`pointer-events-none absolute size-2 border-brand opacity-0 transition-[opacity,translate] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/add:translate-0 group-hover/add:opacity-100 group-focus-visible/add:translate-0 group-focus-visible/add:opacity-100 ${corner}`}
+                            />
+                        ))}
+                        <span className="relative grid size-5 place-items-center overflow-hidden">
+                            <UploadIcon className="size-4 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/add:-translate-y-5" />
+                            <UploadIcon className="absolute size-4 translate-y-5 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/add:translate-y-0" />
+                        </span>
+                        {uploading ? "Uploading…" : "Upload more files"}
+                    </button>
+                </div>
+            )}
             {open && (dragActive || uploading) && (
                 <div
                     aria-hidden={!uploading}

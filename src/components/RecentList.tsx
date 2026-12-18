@@ -43,7 +43,7 @@ export function RecentList({
                         >
                             {item.label || item.id}
                         </span>
-                        <span className="block text-xs text-body">
+                        <span className="mt-0.5 block font-mono text-[11px] text-body tabular-nums">
                             {formatRelativeTime(item.visitedAt)}
                         </span>
                     </>
@@ -65,7 +65,7 @@ export function RecentList({
                                 to={recentItemUrl(item)}
                                 onClick={() => onSelect?.(item.id)}
                                 className={cn(
-                                    "block rounded-lg transition-all px-3 py-2 text-left no-underline hover:bg-brand-soft",
+                                    "block rounded-lg transition-colors px-3 py-2 text-left no-underline hover:bg-brand-soft",
                                     onRemove && "pr-9",
                                 )}
                             >

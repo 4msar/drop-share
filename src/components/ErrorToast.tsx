@@ -20,7 +20,7 @@ export const ErrorToast = ({
     return (
         <div
             role="alert"
-            className="fixed bottom-4 right-4 z-50 bg-red-500 text-white px-4 py-2 rounded shadow-lg"
+            className="fixed bottom-4 right-4 z-50 border border-red-700 bg-red-600 text-white px-4 py-2.5 text-sm shadow-[0_12px_24px_-8px_rgb(0_0_0/0.3)]"
         >
             <p>{message}</p>
         </div>

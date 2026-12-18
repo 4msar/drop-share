@@ -106,20 +106,20 @@ export function Header() {
     const meta = isRoot ? "" : `/${subPath}`;
 
     return (
-        <header className="relative z-20 flex h-9 shrink-0 items-center justify-between border-b border-edge bg-surface px-2">
+        <header className="relative z-20 flex h-11 shrink-0 items-center justify-between border-b border-edge bg-surface px-2">
             <div className="flex min-w-0 items-center gap-1">
                 <Link
                     to="/"
                     title={`v${__APP_VERSION__}`}
                     aria-label="Drop Share home"
-                    className="grid size-7 shrink-0 place-items-center rounded-md border border-edge bg-panel text-heading transition-colors hover:border-brand-edge"
+                    className="grid size-8 shrink-0 place-items-center border border-edge bg-panel text-heading transition-colors hover:border-heading"
                 >
                     <img src="/logo.svg" alt="" className="size-5" />
                 </Link>
                 <RecentSwitcher title={title} />
                 {visibility === "private" && (
                     <span
-                        className="shrink-0 rounded border border-edge px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-body"
+                        className="shrink-0 border border-edge-strong px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-body"
                         title="Only people with the share link can view this artifact"
                     >
                         Private
@@ -127,13 +127,13 @@ export function Header() {
                 )}
                 {readOnly && (
                     <span
-                        className="shrink-0 rounded border border-edge px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-body"
+                        className="shrink-0 border border-edge-strong px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-body"
                         title="Opened from a share link - view only"
                     >
                         View only
                     </span>
                 )}
-                <span className="hidden truncate text-xs text-body sm:inline">
+                <span className="hidden truncate font-mono text-xs text-body sm:inline">
                     {meta}
                 </span>
             </div>
@@ -156,7 +156,7 @@ export function Header() {
                     aria-label="Toggle theme"
                     title="Toggle theme"
                     onClick={toggleTheme}
-                    className="size-7 text-base text-heading p-0"
+                    className="size-8 text-base text-heading p-0"
                 >
                     <ThemeIcon className="size-3" />
                 </Button>

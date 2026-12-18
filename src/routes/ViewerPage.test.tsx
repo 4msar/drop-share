@@ -1,4 +1,10 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import { MemoryRouter, Route, Routes, useLocation } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AppProviders } from "../contexts/AppProviders";
@@ -523,6 +529,69 @@ describe("sidebar drag-and-drop", () => {
     expect(
       fetchMock.mock.calls.some((c) => String(c[0]) === "/api/upload"),
     ).toBe(false);
+  });
+});
+
+describe("fullscreen preview", () => {
+  it("hides the file-list toggle while the preview is fullscreen", async () => {
+    stubListing({ files: [file("index.html")] });
+    await renderViewer();
+
+    const toggle = screen.getByRole("button", { name: /file list/i });
+    const section = toggle.closest("section")!;
+    Object.defineProperty(document, "fullscreenElement", {
+      configurable: true,
+      get: () => section,
+    });
+    act(() => {
+      document.dispatchEvent(new Event("fullscreenchange"));
+    });
+    expect(screen.queryByRole("button", { name: /file list/i })).toBeNull();
+
+    Object.defineProperty(document, "fullscreenElement", {
+      configurable: true,
+      get: () => null,
+    });
+    act(() => {
+      document.dispatchEvent(new Event("fullscreenchange"));
+    });
+    expect(screen.getByRole("button", { name: /file list/i })).toBeTruthy();
+  });
+});
+
+describe("sidebar upload button", () => {
+  it("uploads files picked from the sidebar button into the current folder", async () => {
+    const fetchMock = stubListing({ files: [file("a.txt")], path: "css/" });
+    await renderViewer("css/");
+
+    expect(
+      screen.getByRole("button", { name: "Upload more files" }),
+    ).toBeTruthy();
+    const input = screen.getByLabelText(
+      "Choose files to add to this folder",
+    ) as HTMLInputElement;
+    fireEvent.change(input, {
+      target: { files: [new File(["x"], "picked.css")] },
+    });
+
+    await waitFor(() => {
+      const uploadCall = fetchMock.mock.calls.find(
+        (call) => String(call[0]) === "/api/upload",
+      );
+      expect(uploadCall).toBeTruthy();
+      const form = uploadCall![1]!.body as FormData;
+      expect(form.get("id")).toBe(ID);
+      expect((form.get("files") as File).name).toBe("css/picked.css");
+    });
+  });
+
+  it("hides the sidebar upload button when the artifact can't be modified", async () => {
+    stubListing({ files: [file("a.txt")], locked: true, canModify: false });
+    await renderViewer();
+
+    expect(
+      screen.queryByRole("button", { name: "Upload more files" }),
+    ).toBeNull();
   });
 });
 

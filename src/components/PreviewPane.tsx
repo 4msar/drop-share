@@ -84,27 +84,31 @@ export function PreviewPane({
 
     return (
         <section ref={sectionRef} className="relative flex min-h-0 bg-surface">
-            <button
-                type="button"
-                aria-label={sidebarOpen ? "Close file list" : "Open file list"}
-                aria-expanded={sidebarOpen}
-                onClick={onToggle}
-                className={cn(
-                    "absolute left-1/2 top-0 z-10 grid h-5 w-9 -translate-x-1/2 place-items-center rounded-b-md border border-t-0 border-edge bg-panel text-sm text-body shadow-sm transition-colors hover:text-brand md:-left-4 md:top-1/2 md:h-8 md:w-4 md:translate-x-0 md:size-8 md:-translate-y-1/2 md:rounded-full md:border",
-                    sidebarOpen
-                        ? "cursor-n-resize md:cursor-w-resize"
-                        : "cursor-s-resize md:cursor-e-resize",
-                )}
-            >
-                <ChevronIcon
-                    type={sidebarOpen ? "up" : "down"}
-                    className="size-4 md:hidden"
-                />
-                <ChevronIcon
-                    type={sidebarOpen ? "right" : "left"}
-                    className="hidden size-4 md:inline-block"
-                />
-            </button>
+            {!isFullscreen && (
+                <button
+                    type="button"
+                    aria-label={
+                        sidebarOpen ? "Close file list" : "Open file list"
+                    }
+                    aria-expanded={sidebarOpen}
+                    onClick={onToggle}
+                    className={cn(
+                        "absolute left-1/2 top-0 z-10 grid h-5 w-9 -translate-x-1/2 place-items-center rounded-b-md border border-t-0 border-edge bg-panel text-sm text-body shadow-sm transition-colors hover:text-brand md:-left-4 md:top-1/2 md:h-8 md:w-4 md:translate-x-0 md:size-8 md:-translate-y-1/2 md:rounded-full md:border",
+                        sidebarOpen
+                            ? "cursor-n-resize md:cursor-w-resize"
+                            : "cursor-s-resize md:cursor-e-resize",
+                    )}
+                >
+                    <ChevronIcon
+                        type={sidebarOpen ? "up" : "down"}
+                        className="size-4 md:hidden"
+                    />
+                    <ChevronIcon
+                        type={sidebarOpen ? "right" : "left"}
+                        className="hidden size-4 md:inline-block"
+                    />
+                </button>
+            )}
 
             {src === null ? (
                 <p className="m-auto max-w-80 p-6 text-center text-body">

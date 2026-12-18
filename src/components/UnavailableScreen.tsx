@@ -18,20 +18,21 @@ export function UnavailableScreen({
 }: UnavailableScreenProps) {
     const navigate = useNavigate();
     return (
-        <main className="grid min-h-dvh place-items-center p-6">
+        <main className="grid min-h-dvh place-items-center bg-grid p-8">
             <section
                 role="alert"
-                className="max-w-md text-center flex flex-col gap-y-4"
+                className="crop-marks flex w-full max-w-md flex-col gap-y-4 border border-edge-strong bg-surface p-8 text-center"
             >
-                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-red-500/10 text-red-500">
-                    <ArchiveIcon />
+                <div className="mx-auto grid size-12 place-items-center border border-edge-strong bg-panel text-brand">
+                    <ArchiveIcon className="size-5" />
                 </div>
 
-                <h1 className="text-2xl font-medium text-heading">{title}</h1>
-                <p className="text-body">{message}</p>
+                <h1 className="text-2xl font-medium tracking-tight text-heading">{title}</h1>
+                <p className="text-pretty text-body">{message}</p>
                 <Button
                     variant="primary"
                     size="sm"
+                    className="mt-2 h-10"
                     onClick={() => void navigate("/")}
                 >
                     Go home

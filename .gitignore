@@ -33,3 +33,8 @@ dist-ssr
 # AI files
 docs/superpowers/
 .superpowers/
+
+# Lock files
+package-lock.json
+pnpm-lock.yaml
+pnpm-workspace.yaml

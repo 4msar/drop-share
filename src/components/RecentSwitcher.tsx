@@ -17,7 +17,7 @@ export function RecentSwitcher({ title }: RecentSwitcherProps) {
     if (items.length <= 1) {
         return (
             <div className="relative py-1 px-2">
-                <span className="rounded-md transition-all text-sm p-1 hover:bg-brand-soft hover:text-brand truncate block max-w-[calc(100vw-8rem)] border border-transparent hover:border-brand/5 px-2">
+                <span className="rounded-md transition-colors text-sm p-1 hover:bg-brand-soft hover:text-brand truncate block max-w-[calc(100vw-8rem)] border border-transparent hover:border-brand/5 px-2">
                     {title}
                 </span>
             </div>
@@ -35,7 +35,7 @@ export function RecentSwitcher({ title }: RecentSwitcherProps) {
                     onClick={() => {
                         setOpen((value) => !value);
                     }}
-                    className="rounded-md transition-all text-sm p-1 hover:bg-brand-soft hover:text-brand truncate block max-w-[calc(100vw-8rem)] border border-transparent hover:border-brand/5 px-2"
+                    className="rounded-md transition-colors text-sm p-1 hover:bg-brand-soft hover:text-brand truncate block max-w-[calc(100vw-8rem)] border border-transparent hover:border-brand/5 px-2"
                 >
                     {title}
                     <ChevronIcon
